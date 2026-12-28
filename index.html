@@ -17,7 +17,7 @@ button:active{background:#543750}button:disabled{opacity:.35}:focus-visible{outl
 svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
 header{display:flex;align-items:center;gap:8px;padding:8px 10px;flex:none}header .abas{display:flex;background:var(--up);border-radius:12px;padding:3px}
 .abas button{background:none;color:var(--dim);min-height:36px;padding:6px 11px;border-radius:9px;font-weight:700}.abas button[aria-pressed=true]{background:var(--cream);color:#2a0d12}
-#exp{margin-left:auto;min-height:40px}
+#conta{margin-left:auto;background:none;padding:8px;min-width:40px}#exp{min-height:40px}
 #stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:#0e070d;overflow:hidden}
 #cv{max-width:100%;max-height:100%;display:block;touch-action:none}
 #empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;pointer-events:none;background:#0e070d}
@@ -56,7 +56,7 @@ input[type=text],textarea{width:100%;font:400 16px Figtree,system-ui,sans-serif;
 .cheia header,.cheia #panelReact,.cheia #panelAdv{display:none!important}.cheia #barraR{display:flex!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="abas"><button id="tbReact">React</button><button id="tbAdv">Edição Avançada</button></div><button id="exp" class="quente" disabled>Exportar</button></header>
+<header><div class="abas"><button id="tbReact">React</button><button id="tbAdv">Edição Avançada</button></div><button id="conta" aria-label="Sua conta"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0M4 20c1-4 4-6 8-6s7 2 8 6"/></svg></button><button id="exp" class="quente" disabled>Exportar</button></header>
 <div id="stage"><div id="cofre"></div><canvas id="cv" width="720" height="1280"></canvas><div id="empty"><h2>Monte seu vídeo</h2><p></p></div></div>
 <div class="linha" id="barraR"><button class="q tocar" id="play" aria-label="Tocar"><svg viewBox="0 0 24 24"><path d=""/></svg></button><input type="range" id="linhaR" min="0" max="1000" value="0" aria-label="Posição no vídeo"><button class="q" id="cheiaR" aria-label="Ver o vídeo inteiro"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
 <div id="panelReact">
@@ -73,7 +73,7 @@ input[type=text],textarea{width:100%;font:400 16px Figtree,system-ui,sans-serif;
  <span class="fld">Acertar o som neste aparelho</span>
  <label class="reg"><span>Som atrasado</span><input type="range" id="adj" min="-30" max="80" value="0"><output id="adjV">0,00s</output></label>
  <p class="dica">Dê play e mexa até a boca bater com a voz. Som chegando depois da imagem: leve para a direita. Não altera o vídeo exportado.</p>
- <p class="dica">Versão 19. Seus vídeos ficam no aparelho, nada é enviado.</p>
+ <p class="dica">Versão 22. Seus vídeos ficam no aparelho, nada é enviado.</p>
 </div>
 <div id="panelAdv" hidden>
  <div class="linha"><span class="rel"><b id="tempo" style="color:var(--ink)">0:00.0</b> / <span id="dura">0:00.0</span></span><span style="flex:1"></span><button class="q tocar" id="tPlay" aria-label="Tocar"><svg viewBox="0 0 24 24"><path d=""/></svg></button><span style="flex:1"></span><button class="q" id="desf" aria-label="Desfazer"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4"/></svg></button><button class="q" id="refa" aria-label="Refazer"><svg viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5 5 0 0 0 0 10h4"/></svg></button><button class="q" id="cheiaA" aria-label="Ver o vídeo inteiro"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
@@ -83,5 +83,5 @@ input[type=text],textarea{width:100%;font:400 16px Figtree,system-ui,sans-serif;
 </div>
 <input type="file" id="arq" hidden><div id="msg" role="status" hidden></div>
 <div id="jan" hidden><h2 id="janT"></h2><p id="janP"></p><progress id="janB" max="1" value="0"></progress><div id="janV"></div><button id="janX">Cancelar</button></div>
-<script type="module" src="app-19.js"></script>
+<script type="module" src="app-22.js"></script>
 </body></html>
