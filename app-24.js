@@ -76,14 +76,14 @@ const FILTROS={Original:{},Vívido:{co:14,sa:34,br:3},Quente:{ca:38,sa:10,vi:10}
 const FMT={'9:16':[1080,1920],'4:5':[1080,1350],'1:1':[1080,1080],'16:9':[1920,1080]};
 const FONTES=['Montserrat','Anton','Bebas Neue','Poppins'],CORES=[['#ffffff','#000000'],['#000000','#ffffff'],['#ff6f55','#ffffff'],['#ffd9ae','#2a0d12'],['#1d9bf0','#ffffff'],['#19c37d','#06281b'],['#ffe45c','#2a0d12'],['#a53c7c','#ffffff']];
 const E={it:[],f:'9:16',bg:'#000000',T:0,sel:null,todas:false,mexeu:false,p:60};
-const R={frase:'DIGITE SEU TEXTO AQUI 😱',cor:'#ffffff',txt:'#000000',tam:60,alt:201,fonte:'Montserrat',up:true,cena:'faixa',sT:0,sB:0,duck:45,nr:false,en:false,T:0,top:null,bot:null};
+const R={frase:'DIGITE SEU TEXTO AQUI 😱',cor:'#ffffff',txt:'#000000',tam:60,alt:201,fonte:'Montserrat',up:true,cena:'faixa',sT:0,sB:0,vT:100,vB:100,duck:45,nr:false,en:false,T:0,top:null,bot:null};
 let modo='react',tocando=false;
 const base=(k,o)=>({id:novo(),k,l:0,s:0,d:3,a:0,sp:1,vol:1,duck:0,mudo:false,fi:0,fo:0,x:0,y:0,w:1080,h:1920,ox:.5,oy:.5,zm:1,cabe:false,rot:0,flip:false,op:1,raio:0,look:{...L0},ent:'',sai:'',voz:'',...o});
 const texto=o=>base('t',{x:80,y:1300,w:920,h:160,tx:'Seu texto aqui',fonte:'Montserrat',tam:72,cor:'#ffffff',fundo:'#000000',est:'contorno',up:false,...o});
 const fim=i=>i.s+i.d,som=i=>i.k=='m'||i.k=='v',vis=i=>i.k!='m',dentro=(i,T)=>T>=i.s-1e-6&&T<fim(i)-1e-6;
 function doReact(){const H=1920,W=1080,s=[],a=R.alt,t=R.top,b=R.bot;let D=Math.min(t?t.dur-R.sT:1e9,b?b.dur-R.sB:1e9);if(D>1e8)D=5;D=Math.max(.5,D);
   const hT=Math.round((H-a)*.4206),v=(R.en?'en':R.nr?'nr':''),A=R.cena=='faixa'?{t:[0,0,W,hT],b:[0,hT+a,W,H-hT-a],f:[0,hT,W,a]}:R.cena=='dividida'?{t:[0,0,W,H/2],b:[0,H/2,W,H/2]}:{t:[W*.05,W*.12,W*.42,W*.54],b:[0,0,W,H]},q=([x,y,w,h])=>({x,y,w,h});
-  if(b)s.push(base('v',{id:'rb',duck:R.duck,src:b.id,l:0,d:D,a:R.sB,...q(A.b)}));if(t)s.push(base('v',{id:'rt',src:t.id,l:1,d:D,a:R.sT,voz:v,raio:R.cena=='canto'?44:0,...q(A.t)}));
+  if(b)s.push(base('v',{id:'rb',vol:R.vB/100,duck:R.duck,src:b.id,l:0,d:D,a:R.sB,...q(A.b)}));if(t)s.push(base('v',{id:'rt',src:t.id,l:1,d:D,a:R.sT,vol:R.vT/100,voz:v,raio:R.cena=='canto'?44:0,...q(A.t)}));
   s.push(texto({id:'rf',l:2,d:D,tx:R.frase,fonte:R.fonte,tam:R.tam,up:R.up,cor:R.txt,fundo:R.cor,...(A.f?{est:'faixa',...q(A.f)}:{est:'caixa',x:60,w:960,h:200,y:R.cena=='dividida'?H/2-100:H*.84})}));return s}
 let cacheR=null;const lista=()=>modo=='react'?(cacheR||=doReact()):E.it,P=()=>modo=='react'?R:E,total=(L=lista())=>L.reduce((m,i)=>Math.max(m,fim(i)),0),dims=()=>FMT[modo=='react'?'9:16':E.f];
 
@@ -356,6 +356,7 @@ function painelR(){const f=(id,l,on,s)=>$(id).replaceChildren(...l.map(([n,v])=>
 for(const[id,k,p]of[['impTop','top','nmTop'],['impBot','bot','nmBot']]){const inp=el('input',{type:'file',accept:'video/*',hidden:true,id:'arq'+k});document.body.append(inp);$(id).onclick=()=>inp.click();inp.onchange=async()=>{const f=inp.files[0];inp.value='';if(!f)return;$(p).textContent='abrindo…';try{const s=await importa(f);R[k]=s;$(id).classList.add('ok');$(p).textContent=f.name;const r=$(k=='top'?'sT':'sB');r.max=Math.max(1,Math.floor(s.dur-1));R.T=0;if(k=='top'&&(R.nr||R.en))await limpa(s);mudaR()}catch(e){$(p).textContent='tocar para escolher';avisa(e.message)}}}
 $('frase').value=R.frase;$('frase').oninput=e=>{R.frase=e.target.value;mudaR()};
 for(const[id,u]of[['tam',''],['alt',''],['sT','s'],['sB','s']])$(id).oninput=e=>{R[id]=+e.target.value;$(id+'V').textContent=e.target.value+u;mudaR()};
+for(const k of['vT','vB']){$(k).oninput=e=>{$(k+'V').textContent=+e.target.value?e.target.value+'%':'Mudo'};$(k).onchange=e=>{R[k]=+e.target.value;mudaR()}}
 $('duck').oninput=e=>{$('duckV').textContent=+e.target.value?e.target.value+'%':'Não'};$('duck').onchange=e=>{R.duck=+e.target.value;mudaR()};
 for(const k of['nr','en'])$(k).onchange=async e=>{R[k]=e.target.checked;if(R[k]&&R.top&&!await limpa(R.top)){R[k]=false;e.target.checked=false}mudaR()};
 $('play').onclick=toca;$('tPlay').onclick=toca;$('linhaR').oninput=e=>{para();vai(e.target.value/1000*total())};
@@ -365,11 +366,11 @@ let assina='',S0=[];
 function atualiza(){const S1=cp(doReact()),W=(a,k)=>a.find(q=>q.id==k),perto=(a,b)=>Math.abs(a-b)<.08,tv=()=>E.it.reduce((m,i)=>i.k=='t'?m:Math.max(m,fim(i)),0),fv=tv(),txt=E.it.filter(i=>i.de=='rf'&&perto(fim(i),fv));
   for(const n of S1){const o=W(S0,n.id),its=E.it.filter(i=>i.de==n.id);if(!o){const k=cp(n);k.de=n.id;k.id=novo();k.l=n.id=='rb'?-.5:n.id=='rt'?.5:1e3;E.it.push(k);continue}
     const ult=its.reduce((m,i)=>!m||fim(i)>fim(m)?i:m,null),ia=ult?ult.a+ult.d*ult.sp:0;
-    for(const i of its){for(const f of['x','y','w','h','raio','tx','fonte','tam','up','cor','fundo','est','voz','duck'])if(o[f]!==n[f])i[f]=n[f];
+    for(const i of its){for(const f of['x','y','w','h','raio','tx','fonte','tam','up','cor','fundo','est','voz','duck','vol'])if(o[f]!==n[f])i[f]=n[f];
       if(i.k=='t'||i.src!=o.src)continue;i.src=n.src;const D=SRC.get(n.src).dur;i.a=Math.max(0,i.a+n.a-o.a);if(i.cong){i.a=Math.min(i.a,D-.05);continue}
       if(i.a>D-.2)i.a=Math.max(0,D-i.d*i.sp);if(i===ult&&perto(ia,o.a+o.d))i.d=Math.max(.2,(n.a+n.d-i.a)/i.sp);i.d=Math.min(i.d,(D-i.a)/i.sp)}}
   const nv=tv();for(const i of txt)if(nv>i.s+.2)i.d=nv-i.s;S0=S1;E.sel=null;fez();avisa('Atualizei com as mudanças do React. Seus cortes continuam.')}
-const assR=()=>JSON.stringify([R.top?.id,R.bot?.id,R.frase,R.cor,R.tam,R.alt,R.fonte,R.up,R.cena,R.sT,R.sB,R.duck,R.nr,R.en]);
+const assR=()=>JSON.stringify([R.top?.id,R.bot?.id,R.frase,R.cor,R.tam,R.alt,R.fonte,R.up,R.cena,R.sT,R.sB,R.vT,R.vB,R.duck,R.nr,R.en]);
 function vaiPara(m){para();fechaFolha();modo=m;cacheR=null;$('tbReact').setAttribute('aria-pressed',m=='react');$('tbAdv').setAttribute('aria-pressed',m=='adv');$('panelReact').hidden=m!='react';$('panelAdv').hidden=m=='react';$('barraR').hidden=m!='react';
   if(m=='adv'){const a=assR();if((R.top||R.bot)&&(!E.it.length||a!=assina&&!E.mexeu))semeia();else if((R.top||R.bot)&&a!=assina&&E.it.some(i=>i.de)){assina=a;atualiza()}else{if(!atual)atual=foto();pos()}}else vai(R.T)}
 const cheia=()=>{document.body.classList.toggle('cheia');if(modo=='adv'&&!document.body.classList.contains('cheia'))monta();pinta();relogio()};$('cheiaR').onclick=cheia;$('cheiaA').onclick=cheia;

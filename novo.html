@@ -29,6 +29,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 10px;flex:none}header
 input[type=range]{accent-color:var(--hot);flex:1;height:30px;margin:0}
 #panelReact{flex:none;max-height:44dvh;overflow-y:auto;background:var(--pan);padding:12px;-webkit-overflow-scrolling:touch}
 .imports{display:grid;grid-template-columns:1fr 1fr;gap:10px}.imp{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px dashed #7a5a74}.imp.ok{border:1.5px solid var(--hot)}.imp small{color:var(--dim);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:400}
+.vols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.vols label{min-width:0;font-size:13px;color:var(--dim);display:grid;grid-template-columns:1fr auto;padding:0 2px}.vols input{grid-column:1/-1;width:100%;min-width:0;height:34px}.vols output{color:var(--cream);font-weight:700;font-variant-numeric:tabular-nums}
 .fld,h4{display:block;font-size:13px;font-weight:600;color:var(--dim);margin:12px 0 5px}
 input[type=text],textarea{width:100%;font:400 16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--up);border:0;border-radius:10px;padding:11px;resize:none;-webkit-user-select:text;user-select:text}
 .fichas{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.fichas::-webkit-scrollbar{display:none}.fichas button{flex:none;border:1.5px solid transparent}.fichas button[aria-pressed=true]{border-color:var(--hot);color:var(--cream)}.fichas.meio{justify-content:center}
@@ -61,6 +62,7 @@ input[type=text],textarea{width:100%;font:400 16px Figtree,system-ui,sans-serif;
 <div class="linha" id="barraR"><button class="q tocar" id="play" aria-label="Tocar"><svg viewBox="0 0 24 24"><path d=""/></svg></button><input type="range" id="linhaR" min="0" max="1000" value="0" aria-label="Posição no vídeo"><button class="q" id="cheiaR" aria-label="Ver o vídeo inteiro"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
 <div id="panelReact">
  <div class="imports"><button class="imp" id="impTop"><svg viewBox="0 0 24 24"><path d="M4 4h16v8H4zM4 15h16M4 19h16"/></svg><span>Reação</span><small id="nmTop">tocar para escolher</small></button><button class="imp" id="impBot"><svg viewBox="0 0 24 24"><path d="M4 12h16v8H4zM4 5h16M4 9h16"/></svg><span>Vídeo de baixo</span><small id="nmBot">tocar para escolher</small></button></div>
+ <div class="vols"><label><span>Volume da reação</span><output id="vTV">100%</output><input type="range" id="vT" min="0" max="200" step="5" value="100"></label><label><span>Volume de baixo</span><output id="vBV">100%</output><input type="range" id="vB" min="0" max="200" step="5" value="100"></label></div>
  <p class="dica" id="leve" role="status" style="margin-top:9px" hidden></p>
  <label class="fld" for="duck">Abaixar o vídeo de baixo quando a reação fala</label>
  <label class="reg"><span>Quanto abaixa</span><input type="range" id="duck" min="0" max="100" step="5" value="45"><output id="duckV">45%</output></label>
@@ -86,5 +88,5 @@ input[type=text],textarea{width:100%;font:400 16px Figtree,system-ui,sans-serif;
 </div>
 <input type="file" id="arq" hidden><div id="msg" role="status" hidden></div>
 <div id="jan" hidden><h2 id="janT"></h2><p id="janP"></p><progress id="janB" max="1" value="0"></progress><div id="janV"></div><button id="janX">Cancelar</button></div>
-<script type="module" src="app-24.js"></script>
+<script type="module" src="app-24.js?2"></script>
 </body></html>
