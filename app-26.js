@@ -1,4 +1,4 @@
-import {inicia,pode,abreConta} from './conta-26.js';
+import {inicia,pode,abreConta} from './conta-26.js?2';
 // Judah Edit celular: um motor só para as duas abas. Todos os vídeos tocam mudos e o som sai pelo Web Audio,
 // porque o iPhone só deixa vários vídeos tocarem juntos quando estão sem som próprio.
 import {Input,BlobSource,ALL_FORMATS,CanvasSink,Output,Mp4OutputFormat,BufferTarget,CanvasSource,AudioBufferSource as ABS,Conversion,canEncodeVideo,canEncodeAudio} from './mediabunny.js';
